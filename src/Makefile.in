@@ -133,7 +133,17 @@ install-bin: allbin
 	$(INSTALL_PROGRAM) rxvtd $(RXVTD_BINNAME)
 	$(INSTALL_PROGRAM) rclock $(RCLOCK_BINNAME)
 
-install: install-bin install-perl
+# Desktop menu entries (../desktop/*.desktop) and the urxvt-tabbed script they start (../doc/rxvt-tabbed).
+datadir = $(prefix)/share
+install-desktop:
+	$(INSTALL) -d $(DESTDIR)$(datadir)/applications
+	for f in $(srcdir)/../desktop/*.desktop; do \
+	   $(INSTALL_DATA) "$$f" $(DESTDIR)$(datadir)/applications/; \
+	done
+	$(INSTALL) -d $(DESTDIR)$(bindir)
+	$(INSTALL_PROGRAM) $(srcdir)/../doc/rxvt-tabbed $(DESTDIR)$(bindir)/$(RXVTNAME)-tabbed
+
+install: install-bin install-perl install-desktop
 
 perlxsi.c: Makefile
 	$(PERL) -MExtUtils::Embed -e xsinit -- -std urxvt

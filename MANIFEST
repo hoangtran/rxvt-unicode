@@ -16,6 +16,9 @@ install-sh
 doc/embed
 doc/embed-tk
 doc/rxvt-tabbed
+desktop/urxvt.desktop
+desktop/urxvtc.desktop
+desktop/urxvt-tabbed.desktop
 doc/pty-fd
 doc/etc/rxvt-unicode.terminfo
 doc/etc/rxvt-unicode.termcap
