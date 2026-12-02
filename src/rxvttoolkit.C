@@ -834,7 +834,7 @@ rxvt_color::set (rxvt_screen *screen, const char *name)
   // parse the nonstandard "[alphapercent]" prefix
   if (1 <= sscanf (name, "[%hd]%n", &c.a, &skip))
     {
-      c.a = lerp<int, int, int> (0, rgba::MAX_CC, c.a);
+      c.a = lerpint<int, int, int> (0, rgba::MAX_CC, c.a);
       name += skip;
     }
 
@@ -981,10 +981,10 @@ rxvt_color::fade (rxvt_screen *screen, int percent, rxvt_color &result, const rg
   result.set (
     screen,
     rgba (
-      lerp (c.r, to.r, percent),
-      lerp (c.g, to.g, percent),
-      lerp (c.b, to.b, percent),
-      lerp (c.a, to.a, percent)
+      lerpint (c.r, to.r, percent),
+      lerpint (c.g, to.g, percent),
+      lerpint (c.b, to.b, percent),
+      lerpint (c.a, to.a, percent)
     )
   );
 }

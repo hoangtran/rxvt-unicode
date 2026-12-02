@@ -21,7 +21,7 @@ template<typename T, typename U, typename V> static inline void clamp_it (T &v, 
 // linear interpolation
 template<typename T, typename U, typename P>
 static inline T
-lerp (T a, U b, P p)
+lerpint (T a, U b, P p)
 {
   return (long(a) * long(100 - p) + long(b) * long(p) + 50) / 100;
 }
