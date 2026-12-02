@@ -1026,7 +1026,13 @@ rxvt_term::scr_add_lines (const wchar_t *str, int len, int minlines) noexcept
                       *tp = n;
                       *rp = SET_FONT (*rp, FONTSET (*rp)->find_font (*tp));
                     }
-                  rend = SET_FONT (rstyle, GET_FONT(*rp));
+                  // Font indices are per style fontset: only reuse the previous
+                  // cell's font if it has the same style, else the index may be
+                  // out of range for this style's fontset (segfault in scr_refresh).
+                  if (GET_STYLE (*rp) == GET_STYLE (rstyle))
+                    rend = SET_FONT (rstyle, GET_FONT (*rp));
+                  else
+                    rend = SET_FONT (rstyle, FONTSET (rstyle)->find_font (c));
                 }
               else
                 rend = SET_FONT (rstyle, FONTSET (rstyle)->find_font (c));
